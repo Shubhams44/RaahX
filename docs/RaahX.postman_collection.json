@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "RaahX Placement Platform API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete REST API collection for RaahX (Admin, Student, Company, Faculty)."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "System & Health",
+      "item": [
+        { "name": "API Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "Institution Settings (Public)", "request": { "method": "GET", "url": "{{baseUrl}}/institution" } }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"student\",\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav@example.edu\",\n  \"password\": \"StudentPass123\",\n  \"enrollmentNumber\": \"ENR2026101\",\n  \"rollNumber\": \"CS26101\",\n  \"course\": \"B.Tech\",\n  \"department\": \"CSE\",\n  \"graduationYear\": 2026,\n  \"cgpa\": 8.6\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"aarav@example.edu\",\n  \"password\": \"StudentPass123\"\n}" }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "Jobs & Applications",
+      "item": [
+        {
+          "name": "List Jobs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/jobs"
+          }
+        },
+        {
+          "name": "Apply for Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/applications",
+            "body": { "mode": "raw", "raw": "{\n  \"jobId\": \"<JOB_ID>\"\n}" }
+          }
+        },
+        {
+          "name": "My Applications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/applications/my"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interviews, Analytics & Reports",
+      "item": [
+        {
+          "name": "Schedule Interview",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/interviews",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"applicationId\": \"<APP_ID>\",\n  \"roundNumber\": 1,\n  \"roundName\": \"Technical Round 1\",\n  \"roundType\": \"technical\",\n  \"scheduledDate\": \"2026-12-15\",\n  \"scheduledTime\": \"10:30 AM\",\n  \"mode\": \"online\",\n  \"venueOrLink\": \"https://meet.example.com/raahx\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/analytics/admin"
+          }
+        },
+        {
+          "name": "Export PDF Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/analytics/export?type=department&format=pdf"
+          }
+        }
+      ]
+    }
+  ]
+}
+
