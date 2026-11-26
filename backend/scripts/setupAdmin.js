@@ -59,15 +59,23 @@ const setupAdmin = async () => {
       isVerified: true
     });
 
+    const updateDoc = {
+      $setOnInsert: {
+        singletonKey: 'PRIMARY_INSTITUTION'
+      },
+      $set: {
+        updatedBy: adminUser._id,
+        ...(institutionName ? { institutionName } : {})
+      }
+    };
+
+    if (!institutionName) {
+      updateDoc.$setOnInsert.institutionName = 'Institution Placement Cell';
+    }
+
     await InstitutionSettings.findOneAndUpdate(
       { singletonKey: 'PRIMARY_INSTITUTION' },
-      {
-        $setOnInsert: {
-          singletonKey: 'PRIMARY_INSTITUTION',
-          institutionName: institutionName || 'Institution Placement Cell',
-          updatedBy: adminUser._id
-        }
-      },
+      updateDoc,
       { upsert: true, new: true }
     );
 
