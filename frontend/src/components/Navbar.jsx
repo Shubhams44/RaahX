@@ -71,11 +71,18 @@ const Navbar = ({ onToggleSidebar }) => {
               RX
             </div>
           )}
-          <div>
-            <p className="text-sm font-bold leading-tight text-secondary">
-              {institution.institutionName}
-            </p>
-            <p className="text-[11px] font-medium text-slate-500">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <p className="truncate text-sm font-bold leading-tight text-secondary">
+                {institution.institutionName}
+              </p>
+              {institution.institutionName !== 'ABESEC Ghaziabad' && (
+                <span className="inline-flex shrink-0 items-center rounded-md border border-primary/20 bg-primary-light px-2 py-0.5 text-[11px] font-semibold text-primary">
+                  ABESEC Ghaziabad
+                </span>
+              )}
+            </div>
+            <p className="truncate text-[11px] font-medium text-slate-500">
               RaahX Placement Portal · Cycle {institution.activeAcademicYear || 'Active'}
             </p>
           </div>

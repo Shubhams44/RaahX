@@ -18,7 +18,7 @@ const createApp = () => {
 
   const allowedOrigins = env.clientUrl
     .split(',')
-    .map((o) => o.trim())
+    .map((o) => o.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   // Security headers (allow cross-origin resource loading for public logos)

@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { ArrowLeft, Mail, KeyRound } from 'lucide-react';
 import authService from '../../services/authService';
+import PublicHeader from '../../components/PublicHeader';
+import Footer from '../../components/Footer';
 
 const ForgotPassword = () => {
   const [searchParams] = useSearchParams();
@@ -39,8 +41,10 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-background px-4 py-10">
-      <div className="mx-auto w-full max-w-md">
+    <div className="flex min-h-screen flex-col bg-background text-secondary">
+      <PublicHeader />
+      <main className="flex flex-1 flex-col justify-center px-4 py-10">
+        <div className="mx-auto w-full max-w-md">
         <div className="card-surface p-6 sm:p-8">
           <div className="mb-5 flex items-center gap-3">
             <div className="rounded-xl bg-primary-light p-2.5 text-primary">
@@ -114,7 +118,9 @@ const ForgotPassword = () => {
             </Link>
           </div>
         </div>
-      </div>
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 };

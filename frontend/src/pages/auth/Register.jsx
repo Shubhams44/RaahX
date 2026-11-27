@@ -6,6 +6,8 @@ import { useAuth } from '../../context/AuthContext';
 import { useInstitution } from '../../context/InstitutionContext';
 import { useToast } from '../../context/ToastContext';
 import { ROLE_HOME } from '../../utils/navigation';
+import PublicHeader from '../../components/PublicHeader';
+import Footer from '../../components/Footer';
 
 const Register = () => {
   const navigate = useNavigate();
@@ -81,8 +83,10 @@ const Register = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-background px-4 py-10">
-      <div className="mx-auto w-full max-w-2xl">
+    <div className="flex min-h-screen flex-col bg-background text-secondary">
+      <PublicHeader />
+      <main className="flex flex-1 flex-col justify-center px-4 py-10">
+        <div className="mx-auto w-full max-w-2xl">
         <div className="mb-6 text-center">
           <h1 className="text-2xl font-bold tracking-tight text-secondary">
             Register on {institution.institutionName}
@@ -330,7 +334,9 @@ const Register = () => {
             </Link>
           </div>
         </div>
-      </div>
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 };

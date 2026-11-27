@@ -29,6 +29,9 @@ const getInstitutionSettings = asyncHandler(async (_req, res) => {
     settings = await InstitutionSettings.create({ singletonKey: 'PRIMARY_INSTITUTION' });
   }
 
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.set('Pragma', 'no-cache');
+
   return sendSuccess(res, {
     message: 'Institution settings fetched',
     data: settings

@@ -1,11 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { useInstitution } from '../context/InstitutionContext';
 
 const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { reloadInstitution } = useInstitution();
+
+  useEffect(() => {
+    reloadInstitution();
+  }, [reloadInstitution]);
 
   return (
     <div className="flex min-h-screen bg-background text-secondary">

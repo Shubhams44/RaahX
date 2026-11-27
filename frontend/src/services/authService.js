@@ -37,7 +37,9 @@ const authService = {
   },
 
   getInstitution: async () => {
-    const { data } = await api.get('/institution');
+    const { data } = await api.get('/institution', {
+      params: { _t: Date.now() }
+    });
     return data.data;
   }
 };

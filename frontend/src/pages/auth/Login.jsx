@@ -6,6 +6,8 @@ import { useAuth } from '../../context/AuthContext';
 import { useInstitution } from '../../context/InstitutionContext';
 import { useToast } from '../../context/ToastContext';
 import { ROLE_HOME } from '../../utils/navigation';
+import PublicHeader from '../../components/PublicHeader';
+import Footer from '../../components/Footer';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -43,8 +45,10 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-background px-4 py-10">
-      <div className="mx-auto w-full max-w-md">
+    <div className="flex min-h-screen flex-col bg-background text-secondary">
+      <PublicHeader />
+      <main className="flex flex-1 flex-col justify-center px-4 py-10">
+        <div className="mx-auto w-full max-w-md">
         <div className="mb-7 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-lg font-bold text-white shadow-sm">
             RX
@@ -138,7 +142,9 @@ const Login = () => {
             </Link>
           </div>
         </div>
-      </div>
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 };
